@@ -1,23 +1,30 @@
-# Jeu de la vie
+# Jeu de vie – Simulateur d'automates cellulaires
 
-## Description du projet 
+Simulateur du jeu de la vie de Conway, développé en Java avec une interface JavaFX,
+dans le cadre d'un TP de programmation orientée objet à Aix-Marseille Université.
 
-Le [jeu de la vie](https://fr.wikipedia.org/wiki/Jeu_de_la_vie) est une implémentation d'un 
-modèle de calcul : les automates cellulaires.
+## Fonctionnalités
 
-Le modèle se présente sous la forme d'une grille à deux dimensions dont les cases, qu’on 
-appelle des cellules, peuvent prendre deux états distincts : vivantes ou mortes.
+- Grille interactive : activation des cellules à la souris
+- Simulation pas à pas ou continue
+- Initialisation aléatoire ou manuelle de la grille
 
-À chaque étape, de calcul, l'état de chaque cellule est recalculé. Le nouvel état d'une cellule 
-est entièrement déterminée par l’état de ses huit voisines de la façon suivante :
+## Conception
 
-- Une cellule morte possédant exactement trois voisines vivantes devient vivante.
-- Une cellule vivante possédant deux ou trois voisines vivantes le reste, sinon elle devient morte.
+- Architecture MVC (model, view, controller)
+- Pattern Observer : les cellules notifient la vue à chaque changement d'état
+- Itérateurs dédiés pour parcourir la matrice et ses coordonnées
+- Interfaces génériques (`State<S>`, `CellularAutomaton<S>`) pour pouvoir ajouter
+  d'autres automates sans modifier le moteur de simulation
 
-Le but de ce TP est de compléter le programme fourni par le dépôt afin d'obtenir un simulateur de 
-jeu de la vie.
+## Qualité
 
-## Membre du projet
+- Tests unitaires avec JUnit 5 et AssertJ
+- Intégration continue avec GitLab CI (compilation et tests)
 
-- NOM, prénom, du participant
+## Lancer le projet
 
+    cd game-of-life-tp-khaled
+    ./gradlew run
+
+Java 17 · JavaFX · Gradle
